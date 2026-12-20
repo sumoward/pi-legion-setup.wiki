@@ -1,5 +1,7 @@
 # Troubleshooting & FAQ
 
+First identify the intended backend. Basalt's health endpoint is `127.0.0.1:8080/health`; when it serves alone, Ollama and Whisper can be intentionally unavailable. For scheduler status in WSL, add `/usr/lib/wsl/lib` to `PATH` if `nvidia-smi` is missing. See [[Legion Runbooks & Verification|Legion-Runbooks-and-Verification]] before switching profiles.
+
 ## 1. WSL2 Cannot Reach Windows Ollama (`http://localhost:11434` Unreachable)
 
 **Symptoms**: `~/pi-swarm.sh status` reports `Ollama : UNREACHABLE`, or `05-verify.ps1` warns on `WSL -> Windows Ollama`.
@@ -12,7 +14,7 @@
    networkingMode=mirrored
    ```
    After editing `.wslconfig`, run `wsl --shutdown` in PowerShell and reopen Ubuntu.
-3. If mirrored networking cannot be used on your Windows build, set Windows User env `OLLAMA_HOST=0.0.0.0:11434`, restart Ollama, allow Private firewall TCP port `11434`, and re-run `.\scripts\03-wsl-pi-tmux-ssh.ps1` (it auto-detects the NAT gateway IP).
+3. If mirrored loopback is unavailable, stop and fix WSL networking before dispatch. Do not bind the model server to a network interface or open a firewall port.
 
 ---
 

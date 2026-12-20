@@ -10,7 +10,7 @@ Pi in WSL2 is the execution layer; multiple dispatchers let you control the swar
   ```
 - **MCP Tools**: `open_swarm_dashboard`, `get_swarm_snapshot`, `dispatch_task` (Single Pane), `dispatch_swarm_task` (Swarm Task Mode with Option B direct multi-role fan-out), `send_pane_control` (including New Project 0% context wipe), `open_windows_terminal`, `update_settings`, `poll_live_pane`, and `send_live_keys`.
 - **Natural Window + Task Parsing**: Speak or type `"worker one, run the tests"` or `"lead: review the diff"` to target `lead`, `worker1`, `worker2`, or `shell` in `tmux` session `pi` via immutable `@pi_role` pane options.
-- **Voice Input & `Win+H`**: Uses Web Speech API (`en-IE -> en-GB -> en-US`) where allowed and automatically falls back to OS-level **Windows dictation (`Win+H`)** when sandboxed iframes block microphone access.
+- **Voice Input, Local Whisper (`127.0.0.1:8765`) & `Win+H`**: Uses Web Speech API (`en-IE -> en-GB -> en-US`) where allowed. The optional **Windows-native local Whisper service + AutoHotkey v2 hold-to-talk hotkey** (`Right Ctrl` / `F13`, `Esc` cancel, no auto-send) is designed to work alongside Ollama 9B in Mode A. Whisper was off while Basalt served during Muse's dated check; the A–E switches and device dictation are not verified. Use OS `Win+H` or typing if the local service is unavailable. See the [Whisper guide](https://github.com/sumoward/pi-legion-setup/blob/main/docs/WHISPER-DICTATION.md).
 - **Honesty Guardrails**:
   - Dispatch status is marked `CONFIRMED` **only** after re-capturing the target pane (stale dispatches >5m old are reaped automatically).
   - Terminal wall views are clearly labeled as point-in-time `tmux capture-pane` snapshots, with a red **`CAPTURE STALE`** banner when outdated and an amber **`LEAD SOLO — NOT SPREAD`** banner if workers are idle.
@@ -39,13 +39,13 @@ Any Windows-side AI (Antigravity, Windows Pi, PyCharm AI) or terminal user can o
 
 See [docs/WINDOWS-AI-SWARM-DISPATCH.md](https://github.com/sumoward/pi-legion-setup/blob/main/docs/WINDOWS-AI-SWARM-DISPATCH.md) for the full playbook.
 
-## 3. Cloud / Devin -> Legion via GitHub Actions (`legion-wsl`)
+## 3. Cloud AI -> Legion via GitHub Actions (`legion-wsl`)
 
 A self-hosted GitHub Actions runner (`legion-wsl`) running inside WSL2 pulls jobs outbound from GitHub — zero open inbound ports required.
 
 - **Public-Repo Security Gate**: `.github/workflows/pi-swarm-dispatch.yml` requires **both** `github.actor == 'sumoward'` **and** (`workflow_dispatch` OR `issues` labeled `run-pi-swarm` authored by `sumoward`). Third-party issues cannot trigger execution.
 - Uses cryptographic random `$GITHUB_OUTPUT` delimiters, transient `GIT_ASKPASS` (zero tokens in git remotes or logs), `fallback/free` support (`PI_FREE_MODE=1`), and explicit `PI_GH_PAT` checks for cross-repo pushes.
-- Bridged by `wsl/pi-github-dispatch.sh`. See [docs/DEVIN-PI-DISPATCH.md](https://github.com/sumoward/pi-legion-setup/blob/main/docs/DEVIN-PI-DISPATCH.md).
+- Bridged by `wsl/pi-github-dispatch.sh`. See [docs/CLOUD-AI-PI-DISPATCH.md](https://github.com/sumoward/pi-legion-setup/blob/main/docs/CLOUD-AI-PI-DISPATCH.md).
 
 ## 4. Background Queue & Headless Supervisor
 

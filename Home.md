@@ -1,8 +1,12 @@
 # Pi Legion Setup Wiki
 
-Welcome to the operational wiki for **Pi Legion Setup** — a self-owned, audit-first multi-agent coding swarm running on Windows 11 + WSL2 Ubuntu + `tmux`, backed by **one Windows Ollama instance** (`qwen3.5:9b` / `qwen3.8:27b`), Kimi-first automatic failover (`fallback/builder`), engine-enforced `lead` delegation (`--exclude-tools write,edit`), one-command `$0.00` **Free Mode** (`/free` -> `fallback/free`), and the bundled **Pi Swarm Voice** MCP App (`plugins/pi-swarm-voice/`).
+Welcome to the operational wiki for **Pi Legion Setup**, a Windows 11 + WSL2 multi-agent coding swarm with isolated worktrees, human-only merges and the bundled **Pi Swarm Voice** MCP App.
 
-## Architecture at a Glance
+Muse's 2026-12-20 evidence confirms a real Pi pane task on **Basalt** in **Herdr**; Ollama and tmux were retained for rollback. That is a dated observation, not a current health check. See [[Legion Runbooks & Verification|Legion-Runbooks-and-Verification]] for what's merged, what's been exercised on the Legion, and what still needs a live run.
+
+The walkthrough below is for the stock Ollama/tmux path. Its `/free` hook is not network isolation; use the [WSL Free Mode launcher](https://github.com/sumoward/pi-legion-setup/blob/main/docs/BACKEND-PROFILE-RUNBOOK.md) when inference must stay local.
+
+## Stock Ollama/tmux Architecture
 
 ```mermaid
 flowchart LR
@@ -17,17 +21,18 @@ flowchart LR
     State --> Approve["Human-Only Merge Gate\n~/pi-swarm.sh approve-merge"]
 ```
 
-- **Hardware Reference**: Lenovo Legion Pro 7 (`AMD Ryzen 9 9955HX`, `64 GB RAM`, `RTX 5070 Ti 12 GB VRAM`)
+- **Hardware Reference**: gaming laptop (`AMD Ryzen 9 9955HX`, `64 GB RAM`, `RTX 5070 Ti 12 GB VRAM`)
 - **Single Windows Ollama (`:11434`)**: Native Windows GPU inference (`OLLAMA_KEEP_ALIVE=30m`) shared into WSL2 over mirrored networking — no second Ollama install.
 - **WSL2 Ubuntu `tmux` Swarm (`session: pi`)**: 4-pane wall (`lead`, `worker1`, `worker2`, `shell`) + live `ops` dashboard, isolated git worktrees under `~/code/.worktrees/`, and world-readable `.swarm/<task-id>.json` v2 state files.
 - **Voice & Dispatch Interfaces**: Bundled Pi Swarm Voice MCP App (`plugins/pi-swarm-voice/`), v2 Windows dispatcher (`scripts/swarm.ps1`), headless queue supervisor (`supervisor/pi-supervisor.sh`), owner-gated GitHub Actions runner (`legion-wsl`), and Tailscale SSH.
 
 ## Wiki Pages
 
+- **[[Legion Runbooks & Verification|Legion-Runbooks-and-Verification]]** — Review fixes, Prompts 8–13, Kimi pricing, and the dated live-versus-mocked evidence.
 - **[[Architecture & State Schema|Architecture-and-State-Schema]]** — Full `.swarm/<task-id>.json` v2 schema, `ACTIVE` pointer, `@pi_role` pane tags, `cost-ledger.jsonl`, and Windows/WSL file map.
 - **[[End-to-End Walkthrough|End-to-End-Walkthrough]]** — Step-by-step 3-minute `$0.00` Free Mode tutorial from `job-init` through parallel build/review/test to human `approve-merge`.
 - **[[Swarm Operations|Swarm-Operations]]** — 4-pane `tmux` wall, Swarm Task Mode (`job-init`, `delegate`, `job-done`, `approve-merge`), strict `lead` mode, `--fresh` worktrees, and `check-vram`.
-- **[[Model Routing & Free Mode|Model-Routing-and-Free-Mode]]** — `fallback/builder` failover chain (`Kimi K3.1 Pro -> Qwen 27B -> Qwen 9B`), `/free` local-only extension (`fallback/free`), 12 GB VRAM discipline, and shared `$0.50` / `$0.00` budget caps.
+- **[[Model Routing & Free Mode|Model-Routing-and-Free-Mode]]** — Stock failover, fail-closed WSL profiles, Kimi rates and budget guardrails.
 - **[[Voice & Dispatch Interfaces|Voice-and-Dispatch-Interfaces]]** — Bundled Pi Swarm Voice MCP App, `Win+H` dictation, v2 `scripts/swarm.ps1`, headless `pi-supervisor.sh`, and owner-gated GitHub Actions (`legion-wsl`).
 - **[[Autostart & Rollback|Autostart-and-Rollback]]** — Non-admin Windows logon autostart (`PiLegionAutostart`), post-reboot checks, and clean rollback commands.
 - **[[Safety & Testing|Safety-and-Testing]]** — YAML-backed `damage-control.ts`, bash secret-read blocking, `approve-merge` human gate, `Verify-Repo.ps1`, Bun test suites, and GitHub Actions CI.
